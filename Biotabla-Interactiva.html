@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BioTabla Interactiva</title>
+<style>
+  :root{
+    --bg:#f6fbff;
+    --card:#ffffff;
+    --accent:#0b79a6;
+    --success:#2ea44f;
+    --danger:#d73a49;
+    --muted:#5a6b72;
+    --blue:#cce5ff;
+    --green:#d9f7e1;
+    --orange:#ffe5c1;
+    --violet:#eadcff;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);margin:0;padding:22px;color:#132029}
+  .container{max-width:1100px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:24px;color:var(--accent)}
+  .intro{color:var(--muted);margin-bottom:12px}
+  .card{background:var(--card);padding:14px;border-radius:10px;margin-top:14px;box-shadow:0 6px 20px rgba(11,121,166,0.06)}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+  .cell{border:1px solid #dfe9ef;padding:12px;border-radius:8px;text-align:center;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.03);transition:transform 0.2s}
+  .cell small{display:block;color:var(--muted);font-size:12px}
+  .cell:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(11,121,166,0.08)}
+  .controls{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .row{display:flex;gap:14px;align-items:flex-start}
+  .left{flex:1}
+  .right{width:360px}
+  .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .game{margin-top:12px;padding:12px;background:#fbfeff;border-radius:8px;border:1px dashed #d9eef5}
+  .feedback{padding:10px;border-radius:8px;margin-top:10px;display:none}
+  .feedback.ok{background:rgba(46,164,79,0.12);color:var(--success);border:1px solid rgba(46,164,79,0.16)}
+  .feedback.ko{background:rgba(215,58,73,0.08);color:var(--danger);border:1px solid rgba(215,58,73,0.12)}
+  input[type=text]{padding:8px;border:1px solid #d9e6ec;border-radius:8px;width:100%}
+  select{padding:8px;border-radius:8px;border:1px solid #d9e6ec}
+  .dropzone{min-height:56px;border:2px dashed #cfeef8;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:6px;background:#f8feff}
+  .draggable{display:inline-block;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid #dfe9ef;cursor:grab;margin:6px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .legend div{display:flex;gap:6px;align-items:center;font-size:13px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .right{width:auto}
+    .row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>BioTabla Interactiva</h1>
+  <div class="intro">Explora los elementos esenciales para la vida y pon a prueba tus conocimientos con actividades interactivas.</div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <strong>Tabla periódica</strong>
+        <div class="meta">Elementos destacados: C, H, O, N, P, S, Ca, Fe, Na, K, Mg, Cl</div>
+      </div>
+      <div class="legend">
+        <div><span class="sw" style="background:var(--blue)"></span>Metales</div>
+        <div><span class="sw" style="background:var(--green)"></span>No metales</div>
+        <div><span class="sw" style="background:var(--orange)"></span>Alcalinos / Alcalinotérreos</div>
+        <div><span class="sw" style="background:var(--violet)"></span>Halógenos</div>
+      </div>
+    </div>
+
+    <div class="grid" id="tabla">
+      <div class="cell" data-elem="C" style="background:var(--green)"><strong>C</strong><small>6</small></div>
+      <div class="cell" data-elem="H" style="background:var(--green)"><strong>H</strong><small>1</small></div>
+      <div class="cell" data-elem="O" style="background:var(--green)"><strong>O</strong><small>8</small></div>
+      <div class="cell" data-elem="N" style="background:var(--green)"><strong>N</strong><small>7</small></div>
+      <div class="cell" data-elem="P" style="background:var(--green)"><strong>P</strong><small>15</small></div>
+      <div class="cell" data-elem="S" style="background:var(--green)"><strong>S</strong><small>16</small></div>
+      <div class="cell" data-elem="Ca" style="background:var(--orange)"><strong>Ca</strong><small>20</small></div>
+      <div class="cell" data-elem="Fe" style="background:var(--blue)"><strong>Fe</strong><small>26</small></div>
+      <div class="cell" data-elem="Na" style="background:var(--orange)"><strong>Na</strong><small>11</small></div>
+      <div class="cell" data-elem="K" style="background:var(--orange)"><strong>K</strong><small>19</small></div>
+      <div class="cell" data-elem="Mg" style="background:var(--blue)"><strong>Mg</strong><small>12</small></div>
+      <div class="cell" data-elem="Cl" style="background:var(--violet)"><strong>Cl</strong><small>17</small></div>
+    </div>
+  </div>
+
+  <div id="panel" class="card" style="display:none">
+    <div class="row">
+      <div class="left">
+        <h2 id="title">Ficha</h2>
+        <div class="meta" id="meta"></div>
+        <div id="descripcion"></div>
+
+        <div class="controls" style="margin-top:12px">
+          <button id="toGame">Ir al minijuego</button>
+          <button id="backToTable" class="ghost">Volver a la tabla</button>
+        </div>
+
+        <div id="gameArea" class="game" style="display:none"></div>
+        <div id="feedback" class="feedback"></div>
+      </div>
+
+      <div class="right">
+        <strong>Instrucciones</strong>
+        <div class="meta">Haz clic en un elemento, lee su información y realiza el minijuego correspondiente.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const elementos = {
+  C:{name:"Carbono",sym:"C",num:6,group:"No metal",desc:"Base de las moléculas orgánicas como carbohidratos, lípidos y proteínas.",
+    gameType:"mcq",game:{q:"¿Por qué es importante el carbono en la biología?",choices:["Forma parte de moléculas orgánicas","Da color a la sangre","Produce energía solar"],correct:0,explain:"El carbono forma el esqueleto de las moléculas orgánicas esenciales para la vida."}},
+  H:{name:"Hidrógeno",sym:"H",num:1,group:"No metal",desc:"Componente del agua y de la mayoría de las moléculas orgánicas.",
+    gameType:"fill",game:{q:"Completa: El agua (H₂O) está formada por oxígeno y ____",answer:"hidrógeno",explain:"El agua está formada por hidrógeno y oxígeno."}},
+  O:{name:"Oxígeno",sym:"O",num:8,group:"No metal",desc:"Esencial para la respiración celular; participa en procesos metabólicos.",
+    gameType:"tf",game:{q:"El oxígeno es esencial para la respiración celular.",correct:true,explain:"La respiración celular requiere oxígeno para liberar energía del alimento."}},
+  N:{name:"Nitrógeno",sym:"N",num:7,group:"No metal",desc:"Componente principal de aminoácidos y ácidos nucleicos.",
+    gameType:"match",game:{q:"Relaciona cada término con su función",pairs:[{left:"Nitrógeno",rightOptions:["Forma aminoácidos","Transporte de oxígeno"],correct:0}],explain:"El nitrógeno está presente en aminoácidos y proteínas."}},
+  P:{name:"Fósforo",sym:"P",num:15,group:"No metal",desc:"Presente en ATP y en los ácidos nucleicos (ADN y ARN).",
+    gameType:"mcq",game:{q:"¿Dónde se encuentra el fósforo en el cuerpo humano?",choices:["ATP","Hemoglobina","Glucógeno"],correct:0,explain:"El fósforo forma parte del ATP, la principal molécula energética."}},
+  S:{name:"Azufre",sym:"S",num:16,group:"No metal",desc:"Presente en aminoácidos como cisteína y metionina.",
+    gameType:"mcq",game:{q:"El azufre forma parte de:",choices:["Aminoácidos","Vitaminas","ADN"],correct:0,explain:"Cisteína y metionina contienen azufre."}},
+  Ca:{name:"Calcio",sym:"Ca",num:20,group:"Alcalinotérreo",desc:"Forma huesos y dientes; interviene en la contracción muscular.",
+    gameType:"fill",game:{q:"Completa: El calcio es esencial para la contracción ____.",answer:"muscular",explain:"El calcio permite la contracción muscular al unirse a las proteínas."}},
+  Fe:{name:"Hierro",sym:"Fe",num:26,group:"Metal",desc:"Presente en la hemoglobina; transporta oxígeno en la sangre.",
+    gameType:"dragdrop",game:{q:"Arrastra el elemento correcto hacia su función",items:["Fe","Ca","Na"],targets:["Hemoglobina","Coagulación","Bomba Na-K"],correctMap:{"Fe":"Hemoglobina"},explain:"El hierro forma parte de la hemoglobina, responsable del transporte de oxígeno."}},
+  Na:{name:"Sodio",sym:"Na",num:11,group:"Alcalino",desc:"Mantiene el equilibrio osmótico y participa en la transmisión nerviosa.",
+    gameType:"tf",game:{q:"El sodio participa en la transmisión nerviosa.",correct:true,explain:"El sodio participa en la despolarización de las neuronas."}},
+  K:{name:"Potasio",sym:"K",num:19,group:"Alcalino",desc:"Regula el potencial eléctrico de las células y la contracción muscular.",
+    gameType:"matchselect",game:{q:"Selecciona la función correcta para cada ion",pairs:[{left:"K",options:["Impulso nervioso","Síntesis de ADN"],correct:0}],explain:"El potasio participa en el impulso nervioso."}},
+  Mg:{name:"Magnesio",sym:"Mg",num:12,group:"Alcalinotérreo",desc:"Cofactor de enzimas y estabiliza el ATP.",
+    gameType:"mcq",game:{q:"El magnesio es importante porque:",choices:["Actúa como cofactor en enzimas","Transporta oxígeno","Forma hueso"],correct:0,explain:"El magnesio participa en más de 300 reacciones enzimáticas."}},
+  Cl:{name:"Cloro",sym:"Cl",num:17,group:"Halógeno",desc:"Forma parte del ácido clorhídrico del estómago y regula el pH.",
+    gameType:"fill",game:{q:"Completa: El cloro forma parte del ácido ____ del estómago.",answer:"clorhídrico",explain:"El ácido clorhídrico (HCl) contiene cloro y facilita la digestión."}}
+};
+
+const tabla=document.getElementById('tabla');
+const panel=document.getElementById('panel');
+const title=document.getElementById('title');
+const meta=document.getElementById('meta');
+const descripcion=document.getElementById('descripcion');
+const toGame=document.getElementById('toGame');
+const backToTable=document.getElementById('backToTable');
+const gameArea=document.getElementById('gameArea');
+const feedback=document.getElementById('feedback');
+let currentElem=null;
+
+tabla.addEventListener('click',e=>{
+  const cell=e.target.closest('.cell');
+  if(!cell)return;
+  openFicha(cell.dataset.elem);
+});
+
+function openFicha(id){
+  const e=elementos[id];currentElem=id;
+  panel.style.display='block';
+  title.innerText=`${e.name} (${e.sym})`;
+  meta.innerText=`Número atómico: ${e.num} · Grupo: ${e.group}`;
+  descripcion.innerHTML=`<p>${e.desc}</p>`;
+  gameArea.style.display='none';
+  feedback.style.display='none';
+  feedback.className='feedback';
+  feedback.innerText='';
+}
+backToTable.addEventListener('click',()=>panel.style.display='none');
+toGame.addEventListener('click',()=>renderGame(elementos[currentElem]));
+
+function renderGame(e){
+  gameArea.style.display='block';feedback.style.display='none';feedback.className='feedback';feedback.innerText='';
+  const type=e.gameType;
+  gameArea.innerHTML=`<strong>Minijuego — ${e.name}</strong><div style="margin-top:8px" id="gameContent"></div>`;
+  const c=document.getElementById('gameContent');
+
+  if(type==='mcq'){
+    c.innerHTML=`<div><em>${e.game.q}</em></div>`;
+    e.game.choices.forEach((ch,i)=>{
+      const b=document.createElement('button');
+      b.style.display='block';b.style.marginTop='8px';b.innerText=`${String.fromCharCode(65+i)}) ${ch}`;
+      b.onclick=()=>showFeedback(i===e.game.correct,e.game.explain);
+      c.appendChild(b);
+    });
+  } else if(type==='fill'){
+    c.innerHTML=`<div><em>${e.game.q}</em></div><input id="fillInput" type="text" placeholder="Escribe tu respuesta..."><div style="margin-top:8px"><button id="check">Comprobar</button></div>`;
+    document.getElementById('check').onclick=()=>{
+      const val=document.getElementById('fillInput').value.trim().toLowerCase();
+      const ok=val===e.game.answer.toLowerCase();
+      showFeedback(ok,e.game.explain+(ok?'':` (Respuesta esperada: "${e.game.answer}")`));
+    };
+  } else if(type==='tf'){
+    c.innerHTML=`<div><em>${e.game.q}</em></div><div style="margin-top:8px"><button id="v">Verdadero</button><button id="f" class="ghost">Falso</button></div>`;
+    document.getElementById('v').onclick=()=>showFeedback(e.game.correct===true,e.game.explain);
+    document.getElementById('f').onclick=()=>showFeedback(e.game.correct===false,e.game.explain);
+  } else if(type==='match'){
+    c.innerHTML=`<div><em>${e.game.q}</em></div>`;
+    e.game.pairs.forEach((p,idx)=>{
+      const wrap=document.createElement('div');wrap.style.marginTop='8px';wrap.innerHTML=`<div>${p.left}</div>`;
+      const sel=document.createElement('select');
+      p.rightOptions.forEach((opt,i)=>{const o=document.createElement('option');o.value=i;o.innerText=opt;sel.appendChild(o);});
+      wrap.appendChild(sel);c.appendChild(wrap);
+    });
+    const btn=document.createElement('button');btn.innerText='Comprobar';btn.style.marginTop='8px';
+    btn.onclick=()=>{
+      const sels=c.querySelectorAll('select');let ok=true;
+      sels.forEach((s,i)=>{if(parseInt(s.value)!==e.game.pairs[i].correct)ok=false});
+      showFeedback(ok,e.game.explain);
+    };
+    c.appendChild(btn);
+  } else if(type==='dragdrop'){
+    c.innerHTML=`<div><em>${e.game.q}</em></div>`;
+    const items=document.createElement('div');e.game.items.forEach(it=>{
+      const d=document.createElement('div');d.className='draggable';d.draggable=true;d.innerText=it;
+      d.ondragstart=ev=>ev.dataTransfer.setData('text',it);items.appendChild(d);
+    });
+    c.appendChild(items);
+    const targets=document.createElement('div');targets.style.display='flex';targets.style.gap='10px';
+    e.game.targets.forEach(t=>{
+      const z=document.createElement('div');z.className='dropzone';z.dataset.target=t;z.innerText=t;
+      z.ondragover=ev=>ev.preventDefault();
+      z.ondrop=ev=>{ev.preventDefault();z.dataset.received=ev.dataTransfer.getData('text');z.innerHTML=`${t}: ${z.dataset.received}`};
+      targets.appendChild(z);
+    });
+    c.appendChild(targets);
+    const b=document.createElement('button');b.innerText='Comprobar';b.style.marginTop='8px';
+    b.onclick=()=>{
+      let ok=false;targets.querySelectorAll('.dropzone').forEach(td=>{
+        const r=td.dataset.received;if(r&&e.game.correctMap[r]===td.dataset.target)ok=true;
+      });
+      showFeedback(ok,e.game.explain);
+    };
+    c.appendChild(b);
+  } else if(type==='matchselect'){
+    c.innerHTML=`<div><em>${e.game.q}</em></div>`;
+    e.game.pairs.forEach(p=>{
+      const wrap=document.createElement('div');wrap.style.marginTop='8px';wrap.innerHTML=`<div>${p.left}</div>`;
+      const sel=document.createElement('select');
+      p.options.forEach((opt,i)=>{const o=document.createElement('option');o.value=i;o.innerText=opt;sel.appendChild(o);});
+      wrap.appendChild(sel);c.appendChild(wrap);
+    });
+    const b=document.createElement('button');b.innerText='Comprobar';b.style.marginTop='8px';
+    b.onclick=()=>{
+      const sels=c.querySelectorAll('select');let ok=true;
+      sels.forEach((s,i)=>{if(parseInt(s.value)!==e.game.pairs[i].correct)ok=false});
+      showFeedback(ok,e.game.explain);
+    };
+    c.appendChild(b);
+  }
+}
+function showFeedback(ok,text){
+  feedback.style.display='block';
+  feedback.className='feedback '+(ok?'ok':'ko');
+  feedback.innerText=(ok?'¡Correcto! ':'Incorrecto. ')+text;
+  feedback.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
